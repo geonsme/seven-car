@@ -1,14 +1,14 @@
-# 车机投屏宝 · Seven 25.1.4
+# 车机投屏宝 · Seven 25.1.5
 
-[下载完整 APK](https://github.com/geonsme/seven-car/releases/download/v25.1.4/SevenCar-25.1.4.apk) · [GHProxy 加速下载](https://gh-proxy.com/https://github.com/geonsme/seven-car/releases/download/v25.1.4/SevenCar-25.1.4.apk) · [校验值](SHA256SUMS) · [历史版本](https://github.com/geonsme/seven-car/releases)
+[下载完整 APK](https://github.com/geonsme/seven-car/releases/download/v25.1.5/SevenCar-25.1.5.apk) · [GHProxy 加速下载](https://gh-proxy.com/https://github.com/geonsme/seven-car/releases/download/v25.1.5/SevenCar-25.1.5.apk) · [校验值](SHA256SUMS) · [历史版本](https://github.com/geonsme/seven-car/releases)
 
-25.1.4 基于车机投屏宝 23.9.91 免登录版修改，保留手机首页、车机首页和设置界面。已移除登录入口、启动引导、延迟热点提示和已识别的广告 SDK。手机、车机请一起升级。25.0.x 的配对方式和传输协议与本版不同。
+25.1.5 基于车机投屏宝 23.9.91 免登录版修改，保留手机首页、车机首页和设置界面。已移除登录入口、启动引导、延迟热点提示和已识别的广告 SDK。手机、车机请一起升级。25.0.x 的配对方式和传输协议与本版不同。
 
 **仅在可信的私人热点使用。** 本版沿用原应用的局域网发现和传输协议，没有 25.0.x 的双向 TLS 和配对码。请为热点设置独立密码，限制其他设备接入。共享整个屏幕时，通知和其他应用内容也可能显示在车机上。
 
 ## 投屏助手 1.0.1
 
-[下载独立助手](https://github.com/geonsme/seven-car/releases/download/v25.1.4/SevenGuard-1.0.1.apk) · [GHProxy 下载助手](https://gh-proxy.com/https://github.com/geonsme/seven-car/releases/download/v25.1.4/SevenGuard-1.0.1.apk) · [历史版本清单](versions.json)
+[下载独立助手](https://github.com/geonsme/seven-car/releases/download/v25.1.5/SevenGuard-1.0.1.apk) · [GHProxy 下载助手](https://gh-proxy.com/https://github.com/geonsme/seven-car/releases/download/v25.1.5/SevenGuard-1.0.1.apk) · [历史版本清单](versions.json)
 
 手机和 Android 车机可按需安装同一个助手，最低 Android 6。保留车机投屏宝。首次打开「投屏助手」，用「切换设备」确认手机或车机角色。这个选择只影响助手，不改投屏宝原有配置。
 
@@ -18,7 +18,19 @@
 - 「版本管理」内置历史清单，联网可点「同步清单」。下载优先 GHProxy，失败后尝试 GitHub。安装包经大小、SHA-256、包名、版本和签名校验后保存在助手内。点「导出」可保存至下载目录或系统文件选择器可用的 U 盘。
 - 回退先下载旧包并记录设置。确认后系统询问是否卸载投屏宝，卸载会清除其数据。返回助手继续安装，重新授权。请勿同时卸载助手，否则存放在助手内的离线包也会被清除。25.0.1 与 25.1 系列协议不同，两端需使用兼容版本。
 
-助手 SHA-256 为 `cf41187cf6e25682506ec04be0a3ecd2b4366f21abc1bf7f665d6e5c2a698d20`。在 Android 14 模拟器验证了重启后通知出现、重新初始化、下载、校验、导出和回退。未在一加 12 或哪吒实车验收助手。
+助手 SHA-256 为 `cf41187cf6e25682506ec04be0a3ecd2b4366f21abc1bf7f665d6e5c2a698d20`。在 Android 14 模拟器验证了重启后通知出现、重新初始化、下载、校验、导出和回退。一加 12 的恢复入口已配合模拟车机测试。哪吒实车待验证。
+
+## 25.1.5 热点重连修复
+
+请在停车时将手机和车机一起更新到 SevenCar-25.1.5.apk。已安装投屏助手 1.0.1 的设备无需重装助手。
+
+- 旧连接迟退时按连接对象区分归属，避免同 IP 连接相互干扰。车机断开后，较早的恢复请求可以提前执行。
+- 手机监听失败时最多间隔 1、2、4 秒重试。重读网络地址，重连后按控制链路选择视频传输路径，避免多网卡选错地址。沿用原画质、窗口、状态栏和 USB 设置。
+- 车机能按顺序结束进程再启动时，建议先用 0 秒延迟。正常熄屏可能通知手机一起退出，唤醒后请同时打开车机端、在已连热点的手机点「一键恢复」。仅仅等待不会启动已退出的手机端。离车检查手机是否仍在共享。
+- 一键恢复使用系统已分配的地址。若无地址先连接热点。已连接却冻结时，可用手机助手的「卡住了？重新初始化」。
+
+一加 12 通过本机转发配合车机模拟器，23 次检查通过。两次手机 Wi-Fi 重连在取址并放通后约 1.47 秒看到画面。虚拟 Wi-Fi 直连 25 次通过。另有两次关屏后未重开双端因而未恢复，一次助手测试断言失败，复测通过，原因未确定。哪吒实车热点和长时间断电待验证。逐次计时与限制见 [网络验收报告](https://github.com/geonsme/seven-car/releases/download/v25.1.5/network-tests-25.1.5.md)。
+
 
 ## 25.1.4 的调整
 
