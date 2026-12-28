@@ -1,14 +1,14 @@
-# 车机投屏宝 · Seven 25.1.5
+# 车机投屏宝 · Seven 25.1.6
 
-[下载完整 APK](https://github.com/geonsme/seven-car/releases/download/v25.1.5/SevenCar-25.1.5.apk) · [GHProxy 加速下载](https://gh-proxy.com/https://github.com/geonsme/seven-car/releases/download/v25.1.5/SevenCar-25.1.5.apk) · [校验值](SHA256SUMS) · [历史版本](https://github.com/geonsme/seven-car/releases)
+[下载完整 APK](https://github.com/geonsme/seven-car/releases/download/v25.1.6/SevenCar-25.1.6.apk) · [GHProxy 加速下载](https://gh-proxy.com/https://github.com/geonsme/seven-car/releases/download/v25.1.6/SevenCar-25.1.6.apk) · [校验值](SHA256SUMS) · [历史版本](https://github.com/geonsme/seven-car/releases)
 
-25.1.5 基于车机投屏宝 23.9.91 免登录版修改，保留手机首页、车机首页和设置界面。已移除登录入口、启动引导、延迟热点提示和已识别的广告 SDK。手机、车机请一起升级。25.0.x 的配对方式和传输协议与本版不同。
+25.1.6 基于车机投屏宝 23.9.91 免登录版修改，保留手机首页、车机首页和设置界面。已移除登录入口、启动引导、延迟热点提示和已识别的广告 SDK。手机、车机请一起升级。25.0.x 的配对方式和传输协议与本版不同。
 
 **仅在可信的私人热点使用。** 本版沿用原应用的局域网发现和传输协议，没有 25.0.x 的双向 TLS 和配对码。请为热点设置独立密码，限制其他设备接入。共享整个屏幕时，通知和其他应用内容也可能显示在车机上。
 
 ## 投屏助手 1.0.1
 
-[下载独立助手](https://github.com/geonsme/seven-car/releases/download/v25.1.5/SevenGuard-1.0.1.apk) · [GHProxy 下载助手](https://gh-proxy.com/https://github.com/geonsme/seven-car/releases/download/v25.1.5/SevenGuard-1.0.1.apk) · [历史版本清单](versions.json)
+[下载独立助手](https://github.com/geonsme/seven-car/releases/download/v25.1.6/SevenGuard-1.0.1.apk) · [GHProxy 下载助手](https://gh-proxy.com/https://github.com/geonsme/seven-car/releases/download/v25.1.6/SevenGuard-1.0.1.apk) · [历史版本清单](versions.json)
 
 手机和 Android 车机可按需安装同一个助手，最低 Android 6。保留车机投屏宝。首次打开「投屏助手」，用「切换设备」确认手机或车机角色。这个选择只影响助手，不改投屏宝原有配置。
 
@@ -19,6 +19,20 @@
 - 回退先下载旧包并记录设置。确认后系统询问是否卸载投屏宝，卸载会清除其数据。返回助手继续安装，重新授权。请勿同时卸载助手，否则存放在助手内的离线包也会被清除。25.0.1 与 25.1 系列协议不同，两端需使用兼容版本。
 
 助手 SHA-256 为 `cf41187cf6e25682506ec04be0a3ecd2b4366f21abc1bf7f665d6e5c2a698d20`。在 Android 14 模拟器验证了重启后通知出现、重新初始化、下载、校验、导出和回退。一加 12 的恢复入口已配合模拟车机测试。哪吒实车待验证。
+
+## 25.1.6 端口占用提示
+
+- 手机或车机遇到端口已占用，显示一次底部提示。同一进程内 60 秒内最多提示一次。若投屏正常可忽略。若无法连接，请在停车时暂停文件共享后重试。
+- 取消投屏对 UDP 端口的主动复用。确认视频端口绑定后才启用该路 UDP，绑定失败时沿用应用内的 TCP 通道。控制连接断开时释放本次视频发送目标。
+- 沿用 25.1.5 的端口、发现格式与握手，核对发现报文的长度和内容。未增加后台轮询或端口扫描，不干预其他应用。原有画质、窗口、状态栏、USB 和投屏助手配置不变。
+
+### 25.1.6 验证范围
+
+Android 14 模拟器虚拟 Wi-Fi 直连测试，车机端仅模拟厂商识别。25.1.6 手机端与 25.1.5 车机端组合已验证画面和反控。双端新版在模拟手机、车机 Wi-Fi 分别恢复地址后，1.33 秒、1.69 秒看到画面。手机 TCP 10248 绑定连续失败三次提示一次，端口释放后按原有重试策略恢复。
+
+先强停车机投屏宝，再由独立服务占用 UDP 10245。该服务传输 18.75 MiB 校验通过，60 次 UDP 回显通过，未收到额外数据包。车机投屏宝重开后约 3.07 秒恢复画面，反控通过。另测独立服务占用 UDP 8100，31 次回显和模拟文件传输均通过，该服务仍可收到发现广播。此时车机依靠已保存且有效的地址恢复，首次连接或地址改变时可能需要释放发现端口。
+
+本版没有增加设备身份认证。请仅使用可信热点。未在实际哪吒车机及其文件共享应用上验证。
 
 ## 25.1.5 热点重连修复
 
