@@ -1,10 +1,19 @@
-# 车机投屏宝 · Seven 25.1.10
+# 车机投屏宝 · Seven 25.1.11
 
-[下载完整 APK](https://github.com/geonsme/seven-car/releases/download/v25.1.10/SevenCar-25.1.10.apk) · [GHProxy 加速下载](https://gh-proxy.com/https://github.com/geonsme/seven-car/releases/download/v25.1.10/SevenCar-25.1.10.apk) · [校验值](SHA256SUMS) · [历史版本](https://github.com/geonsme/seven-car/releases)
+[下载完整 APK](https://github.com/geonsme/seven-car/releases/download/v25.1.11/SevenCar-25.1.11.apk) · [GHProxy 加速下载](https://gh-proxy.com/https://github.com/geonsme/seven-car/releases/download/v25.1.11/SevenCar-25.1.11.apk) · [校验值](SHA256SUMS) · [历史版本](https://github.com/geonsme/seven-car/releases)
 
-25.1.10 基于车机投屏宝 23.9.91 免登录版修改，保留手机首页、车机首页和设置界面。已移除登录入口、启动引导、延迟热点提示和已识别的广告 SDK。手机、车机请一起升级。25.0.x 的配对方式和传输协议与本版不同。
+25.1.11 基于车机投屏宝 23.9.91 免登录版修改，保留手机首页、车机首页和设置界面。已移除登录入口、启动引导、延迟热点提示和已识别的广告 SDK。手机、车机请一起升级。25.0.x 的配对方式和传输协议与本版不同。
 
 **仅在可信的私人热点使用。** 本版沿用原应用的局域网发现和传输协议，没有 25.0.x 的双向 TLS 和配对码。请为热点设置独立密码，限制其他设备接入。共享整个屏幕时，通知和其他应用内容也可能显示在车机上。
+
+## 25.1.11 反控提示和连接状态
+
+- 手机未开启无障碍反控时，点击投屏画面只会出现浅遮罩和底部提示，约 1.8 秒后自动消失。连续点击不会叠加提示。录屏授权和系统权限提示仍保留。
+- 车机分别显示等待手机、正在连接、手机已连接、断开重连等状态。系统报告热点正在开启、已关闭或开启失败时，车机会显示对应提示。未收到热点状态时，不会仅凭手机断线就判断热点已关闭。
+
+请停车后在手机和车机上覆盖安装同一个 APK。投屏助手 1.0.3 无需更新。
+
+已用华为 LIO-AN00 和 Android 14 车机模拟器验证投屏、反控和断线恢复。热点开关状态通过模拟事件验证，尚未在实车上测试。
 
 ## 25.1.10 窗口位置和尺寸恢复
 
