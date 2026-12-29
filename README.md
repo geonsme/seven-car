@@ -1,10 +1,18 @@
-# 车机投屏宝 · Seven 25.1.9
+# 车机投屏宝 · Seven 25.1.10
 
-[下载完整 APK](https://github.com/geonsme/seven-car/releases/download/v25.1.9/SevenCar-25.1.9.apk) · [GHProxy 加速下载](https://gh-proxy.com/https://github.com/geonsme/seven-car/releases/download/v25.1.9/SevenCar-25.1.9.apk) · [校验值](SHA256SUMS) · [历史版本](https://github.com/geonsme/seven-car/releases)
+[下载完整 APK](https://github.com/geonsme/seven-car/releases/download/v25.1.10/SevenCar-25.1.10.apk) · [GHProxy 加速下载](https://gh-proxy.com/https://github.com/geonsme/seven-car/releases/download/v25.1.10/SevenCar-25.1.10.apk) · [校验值](SHA256SUMS) · [历史版本](https://github.com/geonsme/seven-car/releases)
 
-25.1.9 基于车机投屏宝 23.9.91 免登录版修改，保留手机首页、车机首页和设置界面。已移除登录入口、启动引导、延迟热点提示和已识别的广告 SDK。手机、车机请一起升级。25.0.x 的配对方式和传输协议与本版不同。
+25.1.10 基于车机投屏宝 23.9.91 免登录版修改，保留手机首页、车机首页和设置界面。已移除登录入口、启动引导、延迟热点提示和已识别的广告 SDK。手机、车机请一起升级。25.0.x 的配对方式和传输协议与本版不同。
 
 **仅在可信的私人热点使用。** 本版沿用原应用的局域网发现和传输协议，没有 25.0.x 的双向 TLS 和配对码。请为热点设置独立密码，限制其他设备接入。共享整个屏幕时，通知和其他应用内容也可能显示在车机上。
+
+## 25.1.10 窗口位置和尺寸恢复
+
+修复普通主屏投屏窗口在重新打开时向下跳动的问题。拖动或缩放后，窗口会记住位置和尺寸。状态栏布局变化和临时全屏不再覆盖已保存的位置。
+
+请停车后在手机和车机上覆盖安装同一个 APK，投屏助手 1.0.3 无需更新。**如果旧版已将窗口位置改偏，升级后请重新拖到希望的位置一次。** 无需卸载或清除数据。
+
+已在模拟器复现并验证位置和尺寸恢复，尚未实车复测。
 
 ## 25.1.9 投屏窗口高度与底部按键
 
