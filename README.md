@@ -1,3 +1,34 @@
+# 车机投屏宝 · 25.1.12-Beta.8
+
+**流量中继实验已暂停，保留 Beta.8 和历史版本。** 日常使用请前往[正式版 main](https://github.com/geonsme/seven-car/tree/main)。两个分支独立维护，流量中继未合入正式版。
+
+[下载 Beta.8](https://github.com/geonsme/seven-car/releases/download/v25.1.12/SevenCar-25.1.12-Beta.8.apk) · [保留版 Beta.7](https://github.com/geonsme/seven-car/releases/download/v25.1.12/SevenCar-25.1.12-Beta.7.apk) · [Beta.8 校验值](SHA256SUMS-Beta.8) · [线上 Beta 清单](https://github.com/geonsme/seven-car/releases/download/v25.1.12/beta-versions.json)
+
+## 安装与回退
+
+停车后，在手机和车机的投屏助手中分别打开「版本」，选择「Beta 实验版」并点「同步清单」。两端安装相同版本。需要回退时，在「其他版本」中选择 Beta.7。首次使用中继时由车机显示授权码，手机扫码授权。升级保留已有授权和网络模式。
+
+## 实验范围
+
+| 网络模式 | 行为 |
+| --- | --- |
+| 车机/手机热点（默认） | 通过局域网投屏。任一端可提供热点，另一端连接。反复手动连接失败后可提示切换。 |
+| 自动切换 | 优先局域网，断开后尝试中继，恢复后自动回切。备用连接也会消耗流量。 |
+| 流量中继 | 固定使用中继，热点恢复后仍保持中继。两端均需可用的公网连接。 |
+
+Beta.8 修复了旧断线通知造成的重连提示残留，增加了回切确认，调整了从局域网转入中继时旧连接的清理顺序。双端完全失联时，可能需要在两端分别选择相同模式。
+
+## 验证边界
+
+模拟器配合公网中继完成了手动往返、自动切换及反控测试。无 SIM 的真机仅验证局域网投屏、断线提示和恢复后的反控。实车双端独立蜂窝网络、T-Box 和热点换网段后的自动重连仍待验证。
+
+## 分发记录
+
+本分支保存分发说明和[实验暂停时的清单快照](beta-versions.json)。投屏助手从 GitHub Releases 的线上清单读取 Beta 版本。清单保留旧版兼容记录，Beta.2 仅供本地导入。正式版与 Beta 共用发布标签，安装包文件名和更新清单分别管理。分支维护规则见 [AGENTS.md](AGENTS.md)。
+
+<details>
+<summary>正式版 25.1.12 基线与历史说明（不含 Beta 功能）</summary>
+
 # 车机投屏宝 · Seven 25.1.12
 
 [下载完整 APK](https://github.com/geonsme/seven-car/releases/download/v25.1.12/SevenCar-25.1.12.apk) · [GHProxy 加速下载](https://gh-proxy.com/https://github.com/geonsme/seven-car/releases/download/v25.1.12/SevenCar-25.1.12.apk) · [校验值](SHA256SUMS) · [历史版本](https://github.com/geonsme/seven-car/releases)
@@ -138,3 +169,5 @@ Android 14 模拟器虚拟 Wi-Fi 直连测试，车机端仅模拟厂商识别�
 以上数据从链路放通或发出启动命令算起。实际恢复速度还取决于手机连入热点、地址分配、广播可达性、系统后台限制与授权情况。
 
 本仓库用于分发。发布签名证书 SHA-256 为 `75b205041120366673dbc6a6b7b92d6f20dc4cb20eb60bfd36241623410a9502`。维护者可使用 `publish.ps1` 上传已签名整包及版本信息，支持本机代理。
+
+</details>
